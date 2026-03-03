@@ -1,0 +1,41 @@
+// OnlyDev app models (Product + Variants). Multi-file schema: Store is in schema.prisma.
+// Prisma merges all .prisma files under prisma/ when schema: "prisma/" in prisma.config.ts.
+
+model Product {
+  id          String           @id @default(cuid())
+  storeId     String
+  store       Store            @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  status      ProductStatus    @default(ACTIVE)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  variants    ProductVariant[]
+
+  @@index([storeId])
+  @@index([name])
+}
+
+model ProductVariant {
+  id                String   @id @default(cuid())
+  productId         String
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variantType       String   // e.g. "Size - M", "Color - Blue" – user can input anything
+  sku               String?
+  price             Decimal  @db.Decimal(10, 2)
+  compareAtPrice    Decimal? @db.Decimal(10, 2)
+  inventoryQuantity Int?     @default(0)
+  attributes        Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([productId, sku])
+  @@index([productId])
+  @@map("product_variant")
+}
+
+enum ProductStatus {
+  ACTIVE
+  DRAFT
+  ARCHIVED
+}

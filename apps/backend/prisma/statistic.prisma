@@ -1,0 +1,15 @@
+// Store statistics: key-value snapshots (e.g. total_products, views). Refresh recomputes from DB/events.
+
+model Statistic {
+  id        String   @id @default(cuid())
+  storeId   String
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  key       String   // e.g. "total_products", "total_views"
+  value     Decimal  @db.Decimal(14, 4)
+  period    String   @default("all_time") // "all_time", "2025-03", etc.
+  updatedAt DateTime @updatedAt
+
+  @@unique([storeId, key, period])
+  @@index([storeId])
+  @@map("statistic")
+}
