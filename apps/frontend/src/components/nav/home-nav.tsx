@@ -36,7 +36,7 @@ export function HomeNav() {
       <Logo className="h-8 w-8" iconOnly={false} />
       <div className="flex items-center gap-2">
         <ThemeToggle />
-        {!isPending &&
+        {/* {!isPending &&
           (session?.user ? (
             <Button variant="outline" size="sm" asChild>
               <Link href="/dashboard">Dashboard</Link>
@@ -45,7 +45,7 @@ export function HomeNav() {
             <Button variant="outline" size="sm" asChild>
               <Link href="/sign-in">Sign in</Link>
             </Button>
-          ))}
+          ))} */}
       </div>
     </header>
   );
